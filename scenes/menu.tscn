@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://i2j26f6a7ysm"]
+
+[ext_resource type="Script" uid="uid://cef1vilwsu2np" path="res://scripts/menu.gd" id="1_vjb58"]
+[ext_resource type="FontFile" uid="uid://dd01ithhb8y21" path="res://determination.ttf" id="1_yqeox"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vjb58"]
+bg_color = Color(0.71341705, 0.8471947, 0.9457298, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_con2f"]
+bg_color = Color(0.4027265, 0.60434055, 0.90081286, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mhnvy"]
+bg_color = Color(0.40392157, 0.6039216, 0.9019608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ytvr"]
+bg_color = Color(0.40392157, 0.6039216, 0.9019608, 1)
+
+[node name="Menu" type="Control" unique_id=333847467]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vjb58")
+
+[node name="Panel" type="Panel" parent="." unique_id=1109422381]
+layout_mode = 0
+offset_right = 1167.0
+offset_bottom = 662.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vjb58")
+
+[node name="Button" type="Button" parent="." unique_id=1599229401]
+layout_mode = 0
+offset_left = 348.0
+offset_top = 385.0
+offset_right = 748.0
+offset_bottom = 463.0
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_con2f")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mhnvy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4ytvr")
+text = "Play"
+
+[node name="Label" type="Label" parent="." unique_id=1264729100]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -560.0
+offset_top = 86.0
+offset_right = 570.0
+offset_bottom = 261.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 64
+text = "Dragon Dashin': Christmas Edition
+"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

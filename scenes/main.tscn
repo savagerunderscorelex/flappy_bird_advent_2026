@@ -3,6 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://byvuh30hnup26" path="res://scenes/player.tscn" id="1_0wfyh"]
 [ext_resource type="Script" uid="uid://c4idtqocmor6" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="Texture2D" uid="uid://lcxlu1tcplpe" path="res://icon.svg" id="2_sugp2"]
+[ext_resource type="Texture2D" uid="uid://db3impr565smc" path="res://images/floor.png" id="3_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://b1uv5j7jb71mb" path="res://images/sky.png" id="4_tefeu"]
+[ext_resource type="FontFile" uid="uid://dd01ithhb8y21" path="res://determination.ttf" id="6_tefeu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbgi4"]
+bg_color = Color(0.58717984, 0.8540017, 0.9668271, 1)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wfyh"]
 texture = ExtResource("2_sugp2")
@@ -12,9 +18,21 @@ texture_region_size = Vector2i(64, 64)
 0:1/0 = 0
 1:1/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o6xl0"]
+texture = ExtResource("3_tbgi4")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tipki"]
+texture = ExtResource("4_tefeu")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_tbgi4"]
 tile_size = Vector2i(64, 64)
 sources/1 = SubResource("TileSetAtlasSource_0wfyh")
+sources/2 = SubResource("TileSetAtlasSource_o6xl0")
+sources/3 = SubResource("TileSetAtlasSource_tipki")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
 size = Vector2(3000, 64)
@@ -29,8 +47,15 @@ script = ExtResource("1_sugp2")
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=291319688]
 repeat_size = Vector2(1152, 0)
 
+[node name="Panel" type="Panel" parent="Parallax2D" unique_id=90501490]
+offset_left = -290.0
+offset_top = -1.0
+offset_right = 882.0
+offset_bottom = 644.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tbgi4")
+
 [node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=788887249]
-tile_map_data = PackedByteArray("AAD8/wkAAQAAAAAAAAD9/wkAAQAAAAAAAAD+/wkAAQAAAAAAAAD//wkAAQAAAAAAAAAAAAkAAQAAAAAAAAABAAkAAQAAAAAAAAACAAkAAQAAAAAAAAADAAkAAQAAAAAAAAAEAAkAAQAAAAAAAAAFAAkAAQAAAAAAAAAGAAkAAQAAAAAAAAAHAAkAAQAAAAAAAAAIAAkAAQAAAAAAAAAJAAkAAQAAAAAAAAAKAAkAAQAAAAAAAAALAAkAAQAAAAAAAAAMAAkAAQAAAAAAAAANAAkAAQAAAAAAAAD8/wAAAQAAAAAAAAD9/wAAAQAAAAAAAAD+/wAAAQAAAAAAAAD//wAAAQAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAQAAAAAAAAACAAAAAQAAAAAAAAADAAAAAQAAAAAAAAAEAAAAAQAAAAAAAAAFAAAAAQAAAAAAAAAGAAAAAQAAAAAAAAAHAAAAAQAAAAAAAAAIAAAAAQAAAAAAAAAJAAAAAQAAAAAAAAAKAAAAAQAAAAAAAAALAAAAAQAAAAAAAAAMAAAAAQAAAAAAAAANAAAAAQAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD8/wkAAgAAAAAAAAD9/wkAAgAAAAAAAAD+/wkAAgAAAAAAAAD//wkAAgAAAAAAAAAAAAkAAgAAAAAAAAABAAkAAgAAAAAAAAACAAkAAgAAAAAAAAADAAkAAgAAAAAAAAAEAAkAAgAAAAAAAAAFAAkAAgAAAAAAAAAGAAkAAgAAAAAAAAAHAAkAAgAAAAAAAAAIAAkAAgAAAAAAAAAJAAkAAgAAAAAAAAAKAAkAAgAAAAAAAAALAAkAAgAAAAAAAAAMAAkAAgAAAAAAAAANAAkAAgAAAAAAAAD8/wAAAwAAAAAAAAD9/wAAAwAAAAAAAAD+/wAAAwAAAAAAAAD//wAAAwAAAAAAAAAAAAAAAwAAAAAAAAABAAAAAwAAAAAAAAACAAAAAwAAAAAAAAADAAAAAwAAAAAAAAAEAAAAAwAAAAAAAAAFAAAAAwAAAAAAAAAGAAAAAwAAAAAAAAAHAAAAAwAAAAAAAAAIAAAAAwAAAAAAAAAJAAAAAwAAAAAAAAAKAAAAAwAAAAAAAAALAAAAAwAAAAAAAAAMAAAAAwAAAAAAAAANAAAAAwAAAAAAAAA=")
 tile_set = SubResource("TileSet_tbgi4")
 
 [node name="Player" parent="." unique_id=722517812 instance=ExtResource("1_0wfyh")]
@@ -44,3 +69,28 @@ shape = SubResource("RectangleShape2D_jyhfs")
 [node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=2128810751]
 position = Vector2(0, 608)
 shape = SubResource("RectangleShape2D_tbgi4")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=990181127]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=893936969]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 67.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 11
+theme_override_fonts/font = ExtResource("6_tefeu")
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI" unique_id=1124258990]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 11
+theme_override_fonts/font = ExtResource("6_tefeu")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
