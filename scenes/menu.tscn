@@ -25,17 +25,27 @@ grow_vertical = 2
 script = ExtResource("1_vjb58")
 
 [node name="Panel" type="Panel" parent="." unique_id=1109422381]
-layout_mode = 0
-offset_right = 1167.0
-offset_bottom = 662.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_vjb58")
 
 [node name="Button" type="Button" parent="." unique_id=1599229401]
-layout_mode = 0
-offset_left = 348.0
-offset_top = 385.0
-offset_right = 748.0
-offset_bottom = 463.0
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -198.0
+offset_right = 200.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 0
 theme_override_fonts/font = ExtResource("1_yqeox")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_con2f")

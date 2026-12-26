@@ -14,6 +14,11 @@ config/name="flappy-bird-advent2026"
 run/main_scene="uid://i2j26f6a7ysm"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
+run/canvas_textures/default_texture_filter=0
+
+[display]
+
+window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
